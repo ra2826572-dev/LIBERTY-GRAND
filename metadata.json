@@ -1,0 +1,6 @@
+{
+  "name": "Liberty Grand Marquee",
+  "description": "Premium luxury wedding venue and marquee in Faisalabad, Pakistan",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

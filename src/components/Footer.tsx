@@ -1,0 +1,145 @@
+import React from 'react';
+import { Crown, MapPin, Phone, Clock, Facebook, Instagram, MessageCircle, Heart } from 'lucide-react';
+import { BUSINESS_INFO } from '../data/venueData';
+
+export const Footer: React.FC = () => {
+  const quickLinks = [
+    { name: 'Home', href: '#home' },
+    { name: 'About', href: '#about' },
+    { name: 'Venue Features', href: '#venue-features' },
+    { name: 'Services', href: '#services' },
+    { name: 'Gallery', href: '#gallery' },
+    { name: 'Reviews', href: '#reviews' },
+    { name: 'Location', href: '#location' },
+    { name: 'Contact', href: '#contact' },
+  ];
+
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    const targetElement = document.querySelector(href);
+    if (targetElement) {
+      targetElement.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  return (
+    <footer className="bg-[#0B1B14] text-white pt-16 pb-8 border-t border-[#C5A059]/30 relative overflow-hidden">
+      {/* Glow Orbs */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-24 bg-[#C5A059]/5 blur-3xl pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+          
+          {/* Brand Col */}
+          <div className="lg:col-span-5 space-y-4">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-gold-gradient flex items-center justify-center text-[#0B1B14] shadow-lg shadow-[#C5A059]/20">
+                <Crown className="w-5 h-5" />
+              </div>
+              <span className="font-serif-luxury text-2xl font-bold tracking-wider text-white">
+                LIBERTY GRAND MARQUEE
+              </span>
+            </div>
+
+            <p className="font-serif-luxury text-lg text-[#E5C368] italic">
+              "Where Moments Turn Legendary"
+            </p>
+
+            <p className="text-slate-300 text-xs sm:text-sm font-light leading-relaxed max-w-sm">
+              Faisalabad's premier luxury wedding venue and marquee hall, crafting memorable Barat, Walima, and corporate events with unmatched elegance.
+            </p>
+
+            {/* Social Links */}
+            <div className="pt-2 flex items-center gap-3">
+              <a
+                href="https://facebook.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Liberty Grand Marquee Facebook"
+                className="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 hover:text-[#E5C368] hover:border-[#C5A059] hover:bg-white/10 transition-colors"
+              >
+                <Facebook className="w-4 h-4" />
+              </a>
+              <a
+                href="https://instagram.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Liberty Grand Marquee Instagram"
+                className="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 hover:text-[#E5C368] hover:border-[#C5A059] hover:bg-white/10 transition-colors"
+              >
+                <Instagram className="w-4 h-4" />
+              </a>
+              <a
+                href={`https://wa.me/${BUSINESS_INFO.phoneRaw.replace(/^0/, '92')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Liberty Grand Marquee WhatsApp"
+                className="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 hover:text-[#E5C368] hover:border-[#C5A059] hover:bg-white/10 transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+
+          {/* Quick Links Col */}
+          <div className="lg:col-span-3 space-y-4">
+            <h4 className="font-serif-luxury text-lg font-bold text-[#E5C368] uppercase tracking-wider">
+              Quick Navigation
+            </h4>
+            <ul className="grid grid-cols-2 gap-2 text-xs">
+              {quickLinks.map((link) => (
+                <li key={link.name}>
+                  <a
+                    href={link.href}
+                    onClick={(e) => handleNavClick(e, link.href)}
+                    className="text-slate-300 hover:text-[#E5C368] transition-colors py-1 inline-block"
+                  >
+                    {link.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact Details Col */}
+          <div className="lg:col-span-4 space-y-4">
+            <h4 className="font-serif-luxury text-lg font-bold text-[#E5C368] uppercase tracking-wider">
+              Contact Information
+            </h4>
+
+            <ul className="space-y-3 text-xs text-slate-300 font-light">
+              <li className="flex items-start gap-3">
+                <MapPin className="w-4 h-4 text-[#C5A059] shrink-0 mt-0.5" />
+                <span>{BUSINESS_INFO.address}</span>
+              </li>
+
+              <li className="flex items-center gap-3">
+                <Phone className="w-4 h-4 text-[#C5A059] shrink-0" />
+                <a href={`tel:${BUSINESS_INFO.phoneRaw}`} className="hover:text-white font-semibold">
+                  {BUSINESS_INFO.phone}
+                </a>
+              </li>
+
+              <li className="flex items-start gap-3">
+                <Clock className="w-4 h-4 text-[#C5A059] shrink-0 mt-0.5" />
+                <div>
+                  <div className="font-semibold text-white">Business Hours</div>
+                  <div>Monday – Sunday: 11:00 AM – 10:00 PM</div>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+
+        {/* Bottom Copyright Statement */}
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
+          <p>© 2026 Liberty Grand Marquee. All Rights Reserved.</p>
+          <p className="text-[11px] text-slate-500 flex items-center gap-1">
+            <span>Crafted with distinction for Faisalabad's finest events.</span>
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+};
