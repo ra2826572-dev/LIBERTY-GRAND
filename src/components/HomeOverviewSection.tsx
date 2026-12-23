@@ -36,7 +36,7 @@ export const HomeOverviewSection: React.FC<HomeOverviewSectionProps> = ({ onNavi
       <div className="absolute inset-0 opacity-[0.03] bg-[radial-gradient(#C5A059_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center max-w-2xl mx-auto mb-14">
+        <div data-anim className="text-center max-w-2xl mx-auto mb-14">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#C5A059]/10 border border-[#C5A059]/30 text-[#9B7931] text-xs font-semibold uppercase tracking-widest mb-3">
             <Crown className="w-3.5 h-3.5 text-[#C5A059]" />
             <span>Explore Liberty Grand</span>
@@ -53,12 +53,13 @@ export const HomeOverviewSection: React.FC<HomeOverviewSectionProps> = ({ onNavi
           {explorePages.map((page) => (
             <a
               key={page.id}
+              data-anim
               href={page.hash}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate(page.id);
               }}
-              className="group bg-white rounded-2xl p-6 shadow-md border border-[#E5DBCB] hover:border-[#C5A059] hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
+              className="card-lift group bg-white rounded-2xl p-6 shadow-md border border-[#E5DBCB] hover:border-[#C5A059] flex flex-col justify-between"
             >
               <div>
                 <div className="w-12 h-12 rounded-xl bg-[#0F251C] flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
@@ -81,8 +82,9 @@ export const HomeOverviewSection: React.FC<HomeOverviewSectionProps> = ({ onNavi
           {/* Quick Book CTA Card to balance the 8-card grid on xl */}
           <button
             type="button"
+            data-anim="zoom"
             onClick={() => onNavigate('contact', 'booking-form')}
-            className="group bg-[#0F251C] rounded-2xl p-6 shadow-xl border-2 border-[#C5A059]/60 hover:border-[#E5C368] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between text-left cursor-pointer"
+            className="card-lift group bg-[#0F251C] rounded-2xl p-6 shadow-xl border-2 border-[#C5A059]/60 hover:border-[#E5C368] flex flex-col justify-between text-left cursor-pointer"
           >
             <div>
               <div className="w-12 h-12 rounded-xl bg-gold-gradient flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">

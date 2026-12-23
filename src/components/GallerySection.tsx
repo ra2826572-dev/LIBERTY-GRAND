@@ -45,7 +45,7 @@ export const GallerySection: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
+        <div data-anim className="text-center max-w-3xl mx-auto mb-12">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#C5A059]/20 border border-[#C5A059]/40 text-[#E5C368] text-xs font-semibold uppercase tracking-widest mb-3">
             <Camera className="w-3.5 h-3.5" />
             <span>Visual Tour</span>
@@ -80,8 +80,9 @@ export const GallerySection: React.FC = () => {
           {filteredItems.map((item, idx) => (
             <div
               key={item.id}
+              data-anim="zoom"
               onClick={() => openLightbox(idx)}
-              className="group relative rounded-2xl overflow-hidden border border-[#C5A059]/30 bg-[#0F251C] cursor-pointer shadow-xl hover:border-[#C5A059] transition-all duration-300 hover:-translate-y-1"
+              className="card-lift group relative rounded-2xl overflow-hidden border border-[#C5A059]/30 bg-[#0F251C] cursor-pointer shadow-xl hover:border-[#C5A059]"
             >
               <div className="h-64 sm:h-72 overflow-hidden">
                 <img

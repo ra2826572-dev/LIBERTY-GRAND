@@ -17,7 +17,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigate }) => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           
           {/* Left Column: Visual Showcase */}
-          <div className="lg:col-span-6 relative">
+          <div data-anim="left" className="lg:col-span-6 relative">
             <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
               <img
                 src={IMAGES.interior}
@@ -57,7 +57,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigate }) => {
           </div>
 
           {/* Right Column: Narrative & Highlights */}
-          <div className="lg:col-span-6 flex flex-col justify-center">
+          <div data-anim="right" className="lg:col-span-6 flex flex-col justify-center">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#C5A059]/10 border border-[#C5A059]/30 text-[#9B7931] text-xs font-semibold uppercase tracking-widest mb-4 w-fit">
               <Building2 className="w-3.5 h-3.5" />
               <span>About Liberty Grand Marquee</span>
@@ -76,7 +76,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigate }) => {
             </p>
 
             {/* 9 Specified Highlights Grid */}
-            <div className="bg-white rounded-2xl p-6 shadow-xl border border-[#E5DBCB] mb-8">
+            <div className="card-lift bg-white rounded-2xl p-6 shadow-xl border border-[#E5DBCB] mb-8">
               <h3 className="text-xs font-bold uppercase tracking-wider text-[#9B7931] mb-4 flex items-center gap-2">
                 <Crown className="w-4 h-4 text-[#C5A059]" />
                 <span>Our Signature Venue Highlights</span>

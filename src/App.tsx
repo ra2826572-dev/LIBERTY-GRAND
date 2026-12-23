@@ -153,7 +153,7 @@ export default function App() {
       <Navbar currentPage={currentPage} onNavigate={navigateTo} />
 
       {/* Active Page Content */}
-      <main className="flex-1">{renderPage()}</main>
+      <main className="flex-1 overflow-x-clip">{renderPage()}</main>
 
       {/* Footer */}
       <Footer currentPage={currentPage} onNavigate={navigateTo} />

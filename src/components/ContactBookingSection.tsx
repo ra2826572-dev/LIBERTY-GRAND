@@ -88,7 +88,7 @@ export const ContactBookingSection: React.FC<ContactBookingSectionProps> = ({ pr
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Title */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div data-anim className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#C5A059]/10 border border-[#C5A059]/30 text-[#9B7931] text-xs font-semibold uppercase tracking-widest mb-3">
             <Calendar className="w-3.5 h-3.5" />
             <span>Reservations & Inquiries</span>
@@ -106,7 +106,7 @@ export const ContactBookingSection: React.FC<ContactBookingSectionProps> = ({ pr
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           
           {/* Left Column: Direct Contact Details & Action Cards */}
-          <div className="lg:col-span-5 flex flex-col justify-between space-y-8">
+          <div data-anim="left" className="lg:col-span-5 flex flex-col justify-between space-y-8">
             <div className="bg-[#0F251C] rounded-3xl p-8 text-white shadow-2xl border-2 border-[#C5A059] relative overflow-hidden">
               <div className="absolute -right-10 -bottom-10 w-64 h-64 bg-[#C5A059]/10 rounded-full blur-2xl pointer-events-none" />
 
@@ -189,7 +189,7 @@ export const ContactBookingSection: React.FC<ContactBookingSectionProps> = ({ pr
           </div>
 
           {/* Right Column: Booking Form Container */}
-          <div id="booking-form" className="lg:col-span-7">
+          <div id="booking-form" data-anim="right" className="lg:col-span-7">
             <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-2xl border border-[#C5A059]/30 relative">
               
               <div className="mb-6 pb-4 border-b border-slate-100">

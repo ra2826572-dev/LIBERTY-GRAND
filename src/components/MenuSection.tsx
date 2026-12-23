@@ -38,7 +38,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({ onSelectPackage }) => 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
+        <div data-anim className="text-center max-w-3xl mx-auto mb-12">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-panel-dark border border-[#C5A059]/40 text-[#E5C368] text-xs font-semibold uppercase tracking-[0.2em] mb-4">
             <UtensilsCrossed className="w-4 h-4 text-[#C5A059]" />
             <span>Royal Culinary Selection</span>
@@ -116,8 +116,9 @@ export const MenuSection: React.FC<MenuSectionProps> = ({ onSelectPackage }) => 
 
               {/* Menu Poster Card Display Container */}
               <div 
+                data-anim="zoom"
                 onClick={() => setIsModalOpen(true)}
-                className="relative group cursor-pointer rounded-2xl overflow-hidden border-2 border-[#C5A059]/30 shadow-2xl bg-black max-w-2xl w-full"
+                className="card-lift relative group cursor-pointer rounded-2xl overflow-hidden border-2 border-[#C5A059]/30 shadow-2xl bg-black max-w-2xl w-full"
               >
                 <img
                   src={MENU_POSTER_IMAGE}
@@ -183,7 +184,8 @@ export const MenuSection: React.FC<MenuSectionProps> = ({ onSelectPackage }) => 
               {filteredPackages.map((pkg) => (
                 <div
                   key={pkg.id}
-                  className={`relative rounded-3xl p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 ${
+                  data-anim
+                  className={`card-lift relative rounded-3xl p-6 sm:p-7 flex flex-col justify-between ${
                     pkg.popularTag
                       ? 'bg-gradient-to-b from-[#0F251C] to-[#0B1B14] border-2 border-[#C5A059] shadow-2xl shadow-[#C5A059]/15'
                       : 'bg-[#0F251C]/80 border border-[#C5A059]/25 hover:border-[#C5A059]/70 shadow-xl'

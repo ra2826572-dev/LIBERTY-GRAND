@@ -23,7 +23,7 @@ export const CapacityCalculator: React.FC<CapacityCalculatorProps> = ({ onPreFil
   return (
     <section className="py-16 bg-[#FAF9F6] border-y border-[#E5DBCB]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-2xl border border-[#C5A059]/40 relative overflow-hidden">
+        <div data-anim="zoom" className="bg-white rounded-3xl p-6 sm:p-10 shadow-2xl border border-[#C5A059]/40 relative overflow-hidden">
           {/* Subtle Accent Glow */}
           <div className="absolute top-0 right-0 w-64 h-64 bg-[#C5A059]/5 rounded-full blur-2xl pointer-events-none" />
 

@@ -17,7 +17,7 @@ export const LocationSection: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           
           {/* Left Column: Location Info & Hours */}
-          <div className="lg:col-span-5">
+          <div data-anim="left" className="lg:col-span-5">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#C5A059]/20 border border-[#C5A059]/40 text-[#E5C368] text-xs font-semibold uppercase tracking-widest mb-4">
               <MapPin className="w-3.5 h-3.5" />
               <span>Faisalabad Landmark</span>
@@ -106,7 +106,7 @@ export const LocationSection: React.FC = () => {
           </div>
 
           {/* Right Column: Embedded Interactive Google Map */}
-          <div className="lg:col-span-7">
+          <div data-anim="right" className="lg:col-span-7">
             <div className="rounded-3xl overflow-hidden border-2 border-[#C5A059]/40 shadow-2xl bg-[#0B1B14] relative h-[420px] sm:h-[480px]">
               <iframe
                 title="Liberty Grand Marquee Google Map Location"

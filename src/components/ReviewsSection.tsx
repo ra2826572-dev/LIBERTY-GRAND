@@ -8,7 +8,7 @@ export const ReviewsSection: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div data-anim className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#C5A059]/10 border border-[#C5A059]/30 text-[#9B7931] text-xs font-semibold uppercase tracking-widest mb-3">
             <MessageSquareQuote className="w-3.5 h-3.5 text-[#C5A059]" />
             <span>Honest Guest Testimonials</span>
@@ -22,7 +22,7 @@ export const ReviewsSection: React.FC = () => {
         </div>
 
         {/* Reputation Banner */}
-        <div className="bg-[#0F251C] rounded-3xl p-8 sm:p-10 text-white shadow-2xl border-2 border-[#C5A059] mb-12 relative overflow-hidden">
+        <div data-anim="zoom" className="bg-[#0F251C] rounded-3xl p-8 sm:p-10 text-white shadow-2xl border-2 border-[#C5A059] mb-12 relative overflow-hidden">
           <div className="absolute top-0 right-0 w-80 h-80 bg-[#C5A059]/10 rounded-full blur-3xl pointer-events-none" />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center text-center md:text-left">
@@ -66,7 +66,8 @@ export const ReviewsSection: React.FC = () => {
           {CUSTOMER_REVIEWS.map((review) => (
             <div
               key={review.id}
-              className="bg-white rounded-2xl p-8 shadow-xl border border-[#E5DBCB] hover:border-[#C5A059] transition-all duration-300 flex flex-col justify-between relative group"
+              data-anim
+              className="card-lift bg-white rounded-2xl p-8 shadow-xl border border-[#E5DBCB] hover:border-[#C5A059] flex flex-col justify-between relative group"
             >
               <div>
                 {/* 5-Star Row */}

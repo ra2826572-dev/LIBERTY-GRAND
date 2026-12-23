@@ -28,7 +28,7 @@ export const VenueFeatures: React.FC = () => {
       <div className="absolute bottom-10 left-10 w-80 h-80 bg-[#DFBA61]/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div data-anim className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#C5A059]/20 border border-[#C5A059]/40 text-[#E5C368] text-xs font-semibold uppercase tracking-widest mb-3">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Excellence & Sophistication</span>
@@ -46,7 +46,8 @@ export const VenueFeatures: React.FC = () => {
           {VENUE_FEATURES.map((feature, idx) => (
             <div
               key={feature.id}
-              className="group relative bg-[#0B1B14] rounded-2xl p-7 border border-[#C5A059]/20 hover:border-[#C5A059]/80 transition-all duration-300 hover:-translate-y-1.5 shadow-xl hover:shadow-2xl hover:shadow-[#C5A059]/10 flex flex-col"
+              data-anim
+              className="card-lift group relative bg-[#0B1B14] rounded-2xl p-7 border border-[#C5A059]/20 hover:border-[#C5A059]/80 shadow-xl flex flex-col"
             >
               <div className="w-12 h-12 rounded-xl bg-[#0F251C] border border-[#C5A059]/30 flex items-center justify-center mb-5 group-hover:scale-110 group-hover:bg-[#C5A059]/20 transition-all duration-300">
                 {getFeatureIcon(feature.iconName)}

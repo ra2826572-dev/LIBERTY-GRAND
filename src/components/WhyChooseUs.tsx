@@ -13,7 +13,7 @@ export const WhyChooseUs: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           
           {/* Left Column: Heading & 8 Points */}
-          <div className="lg:col-span-7">
+          <div data-anim="left" className="lg:col-span-7">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#C5A059]/20 border border-[#C5A059]/40 text-[#E5C368] text-xs font-semibold uppercase tracking-widest mb-4">
               <Award className="w-3.5 h-3.5" />
               <span>Unmatched Distinction</span>
@@ -32,7 +32,8 @@ export const WhyChooseUs: React.FC = () => {
               {WHY_CHOOSE_US_POINTS.map((point, idx) => (
                 <div
                   key={idx}
-                  className="flex items-center gap-3.5 p-4 rounded-xl glass-panel-dark border border-[#C5A059]/30 hover:border-[#C5A059] transition-all"
+                  data-anim
+                  className="card-lift flex items-center gap-3.5 p-4 rounded-xl glass-panel-dark border border-[#C5A059]/30 hover:border-[#C5A059]"
                 >
                   <div className="w-7 h-7 rounded-full bg-gold-gradient flex items-center justify-center shrink-0 shadow-md">
                     <Check className="w-4 h-4 text-[#0B1B14] stroke-[3]" />
@@ -54,7 +55,7 @@ export const WhyChooseUs: React.FC = () => {
           </div>
 
           {/* Right Column: Visual Feature Showcase */}
-          <div className="lg:col-span-5 relative">
+          <div data-anim="right" className="lg:col-span-5 relative">
             <div className="relative rounded-3xl overflow-hidden border-2 border-[#C5A059]/50 shadow-2xl">
               <img
                 src={IMAGES.seating}

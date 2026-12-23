@@ -19,7 +19,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
   return (
     <section id="services" className="py-20 lg:py-28 bg-[#FAF9F6] text-slate-900 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div data-anim className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#C5A059]/10 border border-[#C5A059]/30 text-[#9B7931] text-xs font-semibold uppercase tracking-widest mb-3">
             <Calendar className="w-3.5 h-3.5 text-[#C5A059]" />
             <span>Event Hosting Capabilities</span>
@@ -37,7 +37,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
           {SERVICES_LIST.map((service) => (
             <div
               key={service.id}
-              className="bg-white rounded-2xl overflow-hidden shadow-lg border border-[#E5DBCB] hover:border-[#C5A059] transition-all duration-300 hover:-translate-y-1.5 flex flex-col group"
+              data-anim
+              className="card-lift bg-white rounded-2xl overflow-hidden shadow-lg border border-[#E5DBCB] hover:border-[#C5A059] flex flex-col group"
             >
               <div className="relative h-48 overflow-hidden">
                 <img
