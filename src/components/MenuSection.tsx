@@ -27,10 +27,6 @@ export const MenuSection: React.FC<MenuSectionProps> = ({ onSelectPackage }) => 
     if (onSelectPackage) {
       onSelectPackage(`${pkg.code} - ${pkg.title}`, pkg.pricePerHead);
     }
-    const contactSection = document.querySelector('#contact');
-    if (contactSection) {
-      contactSection.scrollIntoView({ behavior: 'smooth' });
-    }
   };
 
   return (

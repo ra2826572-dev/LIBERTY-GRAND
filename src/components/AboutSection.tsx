@@ -1,8 +1,13 @@
 import React from 'react';
 import { CheckCircle2, Crown, Sparkles, Building2 } from 'lucide-react';
 import { ABOUT_HIGHLIGHTS, IMAGES, BUSINESS_INFO } from '../data/venueData';
+import { PageId } from '../navigation';
 
-export const AboutSection: React.FC = () => {
+interface AboutSectionProps {
+  onNavigate?: (page: PageId, scrollTargetId?: string) => void;
+}
+
+export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigate }) => {
   return (
     <section id="about" className="py-20 lg:py-28 bg-[#FAF9F6] text-slate-900 relative overflow-hidden">
       {/* Subtle Background Pattern */}
@@ -89,7 +94,13 @@ export const AboutSection: React.FC = () => {
             {/* Quick Contact CTA */}
             <div className="flex items-center gap-4">
               <a
-                href="#contact"
+                href="#/contact"
+                onClick={(e) => {
+                  if (onNavigate) {
+                    e.preventDefault();
+                    onNavigate('contact', 'booking-form');
+                  }
+                }}
                 className="px-6 py-3 rounded-full bg-[#0F251C] text-white text-xs font-semibold uppercase tracking-wider hover:bg-[#1A3A2D] transition-colors shadow-md"
               >
                 Plan Your Event

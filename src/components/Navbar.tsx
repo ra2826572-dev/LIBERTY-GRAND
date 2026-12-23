@@ -1,12 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { Phone, Menu, X, Calendar, Crown, MapPin } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/venueData';
+import { NAV_PAGES, PageId } from '../navigation';
 
 interface NavbarProps {
+  currentPage: PageId;
+  onNavigate: (page: PageId, scrollTargetId?: string) => void;
   onOpenBookingModal?: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenBookingModal }) => {
+export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onOpenBookingModal }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -22,23 +25,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBookingModal }) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'Venue', href: '#venue-features' },
-    { name: 'Services', href: '#services' },
-    { name: 'Gallery', href: '#gallery' },
-    { name: 'Reviews', href: '#reviews' },
-    { name: 'Contact', href: '#contact' },
-  ];
-
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    page: PageId,
+    scrollTargetId?: string
+  ) => {
     e.preventDefault();
     setMobileMenuOpen(false);
-    const targetElement = document.querySelector(href);
-    if (targetElement) {
-      targetElement.scrollIntoView({ behavior: 'smooth' });
-    }
+    onNavigate(page, scrollTargetId);
   };
 
   return (
@@ -77,15 +71,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBookingModal }) => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           {/* Logo */}
           <a
-            href="#home"
-            onClick={(e) => handleNavClick(e, '#home')}
-            className="flex items-center gap-3 group focus:outline-none"
+            href="#/"
+            onClick={(e) => handleNavClick(e, 'home')}
+            className="flex items-center gap-3 group focus:outline-none shrink-0"
           >
             <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-[#C5A059] to-[#DFBA61] flex items-center justify-center shadow-lg shadow-[#C5A059]/20 group-hover:scale-105 transition-transform">
               <Crown className="w-5 h-5 text-[#0B1B14]" />
             </div>
             <div className="flex flex-col">
-              <span className="font-serif-luxury text-xl sm:text-2xl font-bold tracking-wider text-white group-hover:text-[#E5C368] transition-colors">
+              <span className="font-serif-luxury text-xl sm:text-2xl font-bold tracking-wider text-white group-hover:text-[#E5C368] transition-colors whitespace-nowrap">
                 LIBERTY GRAND
               </span>
               <span className="text-[10px] tracking-[0.25em] text-[#C5A059] font-medium uppercase -mt-1">
@@ -95,35 +89,43 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBookingModal }) => {
           </a>
 
           {/* Desktop Nav Links */}
-          <nav className="hidden lg:flex items-center gap-7">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                onClick={(e) => handleNavClick(e, link.href)}
-                className="text-sm font-medium text-slate-200 hover:text-[#E5C368] transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#C5A059] hover:after:w-full after:transition-all after:duration-300"
-              >
-                {link.name}
-              </a>
-            ))}
+          <nav className="hidden lg:flex items-center gap-4 xl:gap-6">
+            {NAV_PAGES.map((page) => {
+              const isActive = currentPage === page.id;
+              return (
+                <a
+                  key={page.id}
+                  href={page.hash}
+                  onClick={(e) => handleNavClick(e, page.id)}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`text-sm font-medium whitespace-nowrap transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:h-0.5 after:bg-[#C5A059] after:transition-all after:duration-300 ${
+                    isActive
+                      ? 'text-[#E5C368] after:w-full'
+                      : 'text-slate-200 hover:text-[#E5C368] after:w-0 hover:after:w-full'
+                  }`}
+                >
+                  {page.label}
+                </a>
+              );
+            })}
           </nav>
 
           {/* Action CTAs */}
-          <div className="hidden sm:flex items-center gap-3">
+          <div className="hidden sm:flex items-center gap-3 shrink-0">
             <a
               href={`tel:${BUSINESS_INFO.phoneRaw}`}
-              className="hidden lg:flex items-center gap-2 px-3.5 py-2 rounded-full border border-[#C5A059]/40 text-[#E5C368] text-xs font-semibold hover:bg-[#C5A059]/10 transition-colors"
+              className="hidden xl:flex items-center gap-2 px-3.5 py-2 rounded-full border border-[#C5A059]/40 text-[#E5C368] text-xs font-semibold hover:bg-[#C5A059]/10 transition-colors whitespace-nowrap"
             >
               <Phone className="w-3.5 h-3.5" />
               <span>{BUSINESS_INFO.phone}</span>
             </a>
             <a
-              href="#contact"
+              href="#/contact"
               onClick={(e) => {
-                handleNavClick(e, '#contact');
+                handleNavClick(e, 'contact', 'booking-form');
                 if (onOpenBookingModal) onOpenBookingModal();
               }}
-              className="px-5 py-2.5 rounded-full bg-gold-gradient text-[#0B1B14] font-semibold text-xs tracking-wider uppercase shadow-lg shadow-[#C5A059]/20 hover:brightness-110 active:scale-95 transition-all flex items-center gap-2"
+              className="px-5 py-2.5 rounded-full bg-gold-gradient text-[#0B1B14] font-semibold text-xs tracking-wider uppercase shadow-lg shadow-[#C5A059]/20 hover:brightness-110 active:scale-95 transition-all flex items-center gap-2 whitespace-nowrap"
             >
               <Calendar className="w-3.5 h-3.5" />
               <span>Book Now</span>
@@ -166,18 +168,26 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBookingModal }) => {
             </button>
           </div>
 
-          <nav className="flex flex-col gap-4">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                onClick={(e) => handleNavClick(e, link.href)}
-                className="text-lg font-medium text-slate-200 hover:text-[#E5C368] py-2 border-b border-white/5 flex items-center justify-between"
-              >
-                <span>{link.name}</span>
-                <span className="text-xs text-[#C5A059]">→</span>
-              </a>
-            ))}
+          <nav className="flex flex-col gap-3 overflow-y-auto">
+            {NAV_PAGES.map((page) => {
+              const isActive = currentPage === page.id;
+              return (
+                <a
+                  key={page.id}
+                  href={page.hash}
+                  onClick={(e) => handleNavClick(e, page.id)}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`text-lg font-medium py-2.5 px-3 rounded-xl border-b border-white/5 flex items-center justify-between transition-colors ${
+                    isActive
+                      ? 'text-[#E5C368] bg-[#C5A059]/10 border border-[#C5A059]/30'
+                      : 'text-slate-200 hover:text-[#E5C368]'
+                  }`}
+                >
+                  <span>{page.label}</span>
+                  <span className="text-xs text-[#C5A059]">→</span>
+                </a>
+              );
+            })}
           </nav>
 
           <div className="mt-auto pt-6 flex flex-col gap-3 border-t border-[#C5A059]/20">
@@ -189,8 +199,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBookingModal }) => {
               <span>Call: {BUSINESS_INFO.phone}</span>
             </a>
             <a
-              href="#contact"
-              onClick={(e) => handleNavClick(e, '#contact')}
+              href="#/contact"
+              onClick={(e) => handleNavClick(e, 'contact', 'booking-form')}
               className="w-full py-3 rounded-xl bg-gold-gradient text-[#0B1B14] font-bold text-center uppercase tracking-wider text-sm shadow-lg shadow-[#C5A059]/30"
             >
               Book Your Event

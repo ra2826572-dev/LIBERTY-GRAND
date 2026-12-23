@@ -146,6 +146,10 @@ export const ContactBookingSection: React.FC<ContactBookingSectionProps> = ({ pr
 
                 <a
                   href="#booking-form"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    document.getElementById('booking-form')?.scrollIntoView({ behavior: 'smooth' });
+                  }}
                   className="py-3 px-4 rounded-xl glass-panel-dark text-white font-semibold text-xs uppercase tracking-wider text-center border border-[#C5A059]/50 hover:bg-[#C5A059]/20 transition-all flex items-center justify-center gap-1.5"
                 >
                   <Calendar className="w-3.5 h-3.5" />

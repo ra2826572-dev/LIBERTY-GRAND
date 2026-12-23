@@ -14,10 +14,6 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
     if (onSelectService) {
       onSelectService(title);
     }
-    const contactElement = document.querySelector('#contact');
-    if (contactElement) {
-      contactElement.scrollIntoView({ behavior: 'smooth' });
-    }
   };
 
   return (

@@ -18,10 +18,6 @@ export const CapacityCalculator: React.FC<CapacityCalculatorProps> = ({ onPreFil
         catering: cateringType,
       });
     }
-    const contactSection = document.querySelector('#contact');
-    if (contactSection) {
-      contactSection.scrollIntoView({ behavior: 'smooth' });
-    }
   };
 
   return (

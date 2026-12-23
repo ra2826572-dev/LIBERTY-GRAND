@@ -1,13 +1,21 @@
 import React from 'react';
 import { Sparkles, ArrowRight, Phone, Award, Users, MapPin, CheckCircle2 } from 'lucide-react';
 import { BUSINESS_INFO, IMAGES } from '../data/venueData';
+import { PageId } from '../navigation';
 
-export const Hero: React.FC = () => {
-  const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+interface HeroProps {
+  onNavigate?: (page: PageId, scrollTargetId?: string) => void;
+}
+
+export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
+  const handleNavigate = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    page: PageId,
+    scrollTargetId?: string
+  ) => {
     e.preventDefault();
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+    if (onNavigate) {
+      onNavigate(page, scrollTargetId);
     }
   };
 
@@ -56,8 +64,8 @@ export const Hero: React.FC = () => {
         {/* Action Buttons */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto mb-16">
           <a
-            href="#contact"
-            onClick={(e) => scrollToSection(e, '#contact')}
+            href="#/contact"
+            onClick={(e) => handleNavigate(e, 'contact', 'booking-form')}
             className="w-full sm:w-auto px-8 py-4 rounded-full bg-gold-gradient text-[#0B1B14] font-bold text-sm tracking-wider uppercase shadow-xl shadow-[#C5A059]/30 hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-3 group"
           >
             <span>Book Your Event</span>
@@ -65,8 +73,8 @@ export const Hero: React.FC = () => {
           </a>
 
           <a
-            href="#venue-features"
-            onClick={(e) => scrollToSection(e, '#venue-features')}
+            href="#/venue"
+            onClick={(e) => handleNavigate(e, 'venue')}
             className="w-full sm:w-auto px-8 py-4 rounded-full glass-panel-dark text-white font-semibold text-sm tracking-wider uppercase border border-[#C5A059]/50 hover:bg-[#C5A059]/20 hover:border-[#C5A059] active:scale-95 transition-all flex items-center justify-center gap-2"
           >
             <span>Explore Venue</span>

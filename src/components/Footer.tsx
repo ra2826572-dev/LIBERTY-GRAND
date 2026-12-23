@@ -1,25 +1,17 @@
 import React from 'react';
-import { Crown, MapPin, Phone, Clock, Facebook, Instagram, MessageCircle, Heart } from 'lucide-react';
+import { Crown, MapPin, Phone, Clock, Facebook, Instagram, MessageCircle } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/venueData';
+import { NAV_PAGES, PageId } from '../navigation';
 
-export const Footer: React.FC = () => {
-  const quickLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'Venue Features', href: '#venue-features' },
-    { name: 'Services', href: '#services' },
-    { name: 'Gallery', href: '#gallery' },
-    { name: 'Reviews', href: '#reviews' },
-    { name: 'Location', href: '#location' },
-    { name: 'Contact', href: '#contact' },
-  ];
+interface FooterProps {
+  currentPage: PageId;
+  onNavigate: (page: PageId, scrollTargetId?: string) => void;
+}
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+export const Footer: React.FC<FooterProps> = ({ currentPage, onNavigate }) => {
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, page: PageId) => {
     e.preventDefault();
-    const targetElement = document.querySelector(href);
-    if (targetElement) {
-      targetElement.scrollIntoView({ behavior: 'smooth' });
-    }
+    onNavigate(page);
   };
 
   return (
@@ -87,17 +79,25 @@ export const Footer: React.FC = () => {
               Quick Navigation
             </h4>
             <ul className="grid grid-cols-2 gap-2 text-xs">
-              {quickLinks.map((link) => (
-                <li key={link.name}>
-                  <a
-                    href={link.href}
-                    onClick={(e) => handleNavClick(e, link.href)}
-                    className="text-slate-300 hover:text-[#E5C368] transition-colors py-1 inline-block"
-                  >
-                    {link.name}
-                  </a>
-                </li>
-              ))}
+              {NAV_PAGES.map((page) => {
+                const isActive = currentPage === page.id;
+                return (
+                  <li key={page.id}>
+                    <a
+                      href={page.hash}
+                      onClick={(e) => handleNavClick(e, page.id)}
+                      aria-current={isActive ? 'page' : undefined}
+                      className={`transition-colors py-1 inline-block ${
+                        isActive
+                          ? 'text-[#E5C368] font-semibold'
+                          : 'text-slate-300 hover:text-[#E5C368]'
+                      }`}
+                    >
+                      {page.label}
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </div>
 
