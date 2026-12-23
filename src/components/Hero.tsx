@@ -49,19 +49,13 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
           <span>Faisalabad's Premier Wedding Venue</span>
         </div>
 
-        {/* Hero Illuminated Facade Showcase */}
-        <h1 className="sr-only">Liberty Grand Marquee</h1>
-        <div
+        {/* Hero Title */}
+        <h1
           style={{ animationDelay: '0.25s' }}
-          className="hero-appear-zoom group w-full max-w-3xl mb-6 rounded-3xl overflow-hidden border-2 border-[#C5A059]/60 shadow-[0_24px_60px_rgba(0,0,0,0.65)] bg-[#0B1B14] relative"
+          className="hero-appear font-serif-luxury text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-white tracking-wide leading-tight mb-4 drop-shadow-2xl"
         >
-          <img
-            src="/assets/aistudio/image_7ce17ba9.png"
-            alt="Liberty Grand Marquee"
-            className="img-hover-zoom w-full h-auto max-h-[380px] object-cover object-center block"
-          />
-          <div className="pointer-events-none absolute inset-0 rounded-3xl ring-1 ring-inset ring-[#E5C368]/30" />
-        </div>
+          LIBERTY GRAND <span className="block text-gold-gradient italic font-normal">MARQUEE</span>
+        </h1>
 
         {/* Tagline */}
         <p
