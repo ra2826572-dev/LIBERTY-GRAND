@@ -15,13 +15,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onOpenB
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 40) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
+      setIsScrolled(window.scrollY > 24);
     };
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -62,10 +59,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onOpenB
 
       {/* Main Navigation Bar */}
       <header
-        className={`sticky top-0 z-50 transition-all duration-300 ${
+        className={`sticky top-0 z-50 transition-all duration-500 ${
           isScrolled
-            ? 'bg-[#0F251C]/95 backdrop-blur-md shadow-2xl py-3 border-b border-[#C5A059]/30'
-            : 'bg-[#0F251C]/80 backdrop-blur-sm py-4 border-b border-[#C5A059]/20'
+            ? 'bg-[#07130E]/80 backdrop-blur-xl backdrop-saturate-150 shadow-[0_12px_40px_rgba(0,0,0,0.5)] py-2.5 border-b border-[#C5A059]/45'
+            : 'bg-[#0F251C]/90 backdrop-blur-sm py-4 border-b border-[#C5A059]/20'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
@@ -75,7 +72,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onOpenB
             onClick={(e) => handleNavClick(e, 'home')}
             className="flex items-center gap-3 group focus:outline-none shrink-0"
           >
-            <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-[#C5A059] to-[#DFBA61] flex items-center justify-center shadow-lg shadow-[#C5A059]/20 group-hover:scale-105 transition-transform">
+            <div className="logo-gold-enter w-10 h-10 rounded-full bg-gradient-to-tr from-[#C5A059] to-[#DFBA61] flex items-center justify-center shadow-lg shadow-[#C5A059]/20 group-hover:scale-105 transition-transform">
               <Crown className="w-5 h-5 text-[#0B1B14]" />
             </div>
             <div className="flex flex-col">

@@ -123,7 +123,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({ onSelectPackage }) => 
                 <img
                   src={MENU_POSTER_IMAGE}
                   alt="Liberty Grand Marquee Official Menu Poster"
-                  className="w-full h-auto object-contain transition-transform duration-500 group-hover:scale-102"
+                  className="img-hover-zoom w-full h-auto object-contain"
                   referrerPolicy="no-referrer"
                 />
                 <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 text-white font-bold text-sm">

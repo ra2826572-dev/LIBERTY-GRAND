@@ -56,11 +56,11 @@ export const WhyChooseUs: React.FC = () => {
 
           {/* Right Column: Visual Feature Showcase */}
           <div data-anim="right" className="lg:col-span-5 relative">
-            <div className="relative rounded-3xl overflow-hidden border-2 border-[#C5A059]/50 shadow-2xl">
+            <div className="group relative rounded-3xl overflow-hidden border-2 border-[#C5A059]/50 shadow-2xl">
               <img
                 src={IMAGES.seating}
                 alt="Liberty Grand Table Setup"
-                className="w-full h-[420px] sm:h-[480px] object-cover"
+                className="img-hover-zoom w-full h-[420px] sm:h-[480px] object-cover"
                 referrerPolicy="no-referrer"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0B1B14] via-transparent to-transparent" />

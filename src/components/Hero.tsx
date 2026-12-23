@@ -26,7 +26,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
         <img
           src={IMAGES.exterior}
           alt="Liberty Grand Marquee Exterior Twilight View"
-          className="w-full h-full object-cover object-center hero-zoom"
+          className="w-full h-full object-cover object-center hero-cinematic-zoom"
           referrerPolicy="no-referrer"
         />
         {/* Multilayered Gradient Overlay for Text Clarity */}
@@ -42,8 +42,8 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center flex flex-col items-center justify-center">
         {/* Crown Badge */}
         <div
-          data-anim="zoom"
-          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-panel-dark border border-[#C5A059]/40 text-[#E5C368] text-xs font-semibold uppercase tracking-[0.25em] mb-6 shadow-xl"
+          style={{ animationDelay: '0.1s' }}
+          className="hero-appear-zoom inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-panel-dark border border-[#C5A059]/40 text-[#E5C368] text-xs font-semibold uppercase tracking-[0.25em] mb-6 shadow-xl"
         >
           <Sparkles className="w-3.5 h-3.5 text-[#C5A059]" />
           <span>Faisalabad's Premier Wedding Venue</span>
@@ -51,32 +51,32 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
 
         {/* Hero Title */}
         <h1
-          data-anim
-          className="font-serif-luxury text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-white tracking-wide leading-tight mb-4 drop-shadow-2xl"
+          style={{ animationDelay: '0.25s' }}
+          className="hero-appear font-serif-luxury text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-white tracking-wide leading-tight mb-4 drop-shadow-2xl"
         >
           LIBERTY GRAND <span className="block text-gold-gradient italic font-normal">MARQUEE</span>
         </h1>
 
         {/* Tagline */}
         <p
-          data-anim
-          className="font-serif-luxury text-2xl sm:text-3xl md:text-4xl text-[#E5C368] italic tracking-wide mb-6 drop-shadow-lg"
+          style={{ animationDelay: '0.42s' }}
+          className="hero-appear font-serif-luxury text-2xl sm:text-3xl md:text-4xl text-[#E5C368] italic tracking-wide mb-6 drop-shadow-lg"
         >
           "Where Moments Turn Legendary"
         </p>
 
         {/* Supporting Text */}
         <p
-          data-anim
-          className="max-w-2xl text-slate-200 text-base sm:text-lg md:text-xl font-light leading-relaxed mb-10 drop-shadow"
+          style={{ animationDelay: '0.56s' }}
+          className="hero-appear max-w-2xl text-slate-200 text-base sm:text-lg md:text-xl font-light leading-relaxed mb-10 drop-shadow"
         >
           Celebrate your most precious moments in an elegant and unforgettable setting in the heart of Faisalabad.
         </p>
 
         {/* Action Buttons */}
         <div
-          data-anim
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto mb-16"
+          style={{ animationDelay: '0.7s' }}
+          className="hero-appear flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto mb-16"
         >
           <a
             href="#/contact"
@@ -98,8 +98,8 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
 
         {/* Bottom Feature Badges Bar */}
         <div
-          data-anim="zoom"
-          className="w-full max-w-4xl grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 p-4 rounded-2xl glass-panel-dark border border-[#C5A059]/30 text-left"
+          style={{ animationDelay: '0.85s' }}
+          className="hero-appear-zoom w-full max-w-4xl grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 p-4 rounded-2xl glass-panel-dark border border-[#C5A059]/30 text-left"
         >
           <div className="flex items-center gap-3 p-2">
             <div className="w-9 h-9 rounded-full bg-[#C5A059]/20 flex items-center justify-center shrink-0">

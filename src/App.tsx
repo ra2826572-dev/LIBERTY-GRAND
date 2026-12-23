@@ -19,6 +19,7 @@ import { LocationSection } from './components/LocationSection';
 import { ContactBookingSection } from './components/ContactBookingSection';
 import { Footer } from './components/Footer';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
+import { GoldenLogoIntro } from './components/GoldenLogoIntro';
 import { PageId, getPageConfig, parsePageFromHash } from './navigation';
 
 export default function App() {
@@ -149,6 +150,9 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#FAF9F6] text-slate-900 font-sans selection:bg-[#C5A059] selection:text-slate-950 flex flex-col">
+      {/* Golden Logo Intro Overlay */}
+      <GoldenLogoIntro />
+
       {/* Navigation Header */}
       <Navbar currentPage={currentPage} onNavigate={navigateTo} />
 

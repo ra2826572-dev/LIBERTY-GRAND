@@ -18,11 +18,11 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigate }) => {
           
           {/* Left Column: Visual Showcase */}
           <div data-anim="left" className="lg:col-span-6 relative">
-            <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+            <div className="group relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
               <img
                 src={IMAGES.interior}
                 alt="Liberty Grand Marquee Interior Hall Setup"
-                className="w-full h-[450px] sm:h-[520px] object-cover hover:scale-105 transition-transform duration-700"
+                className="img-hover-zoom w-full h-[450px] sm:h-[520px] object-cover"
                 referrerPolicy="no-referrer"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
