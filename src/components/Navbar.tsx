@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Phone, Menu, X, Calendar, Crown, MapPin } from 'lucide-react';
+import { Phone, Menu, X, Calendar, MapPin } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/venueData';
 import { NAV_PAGES, PageId } from '../navigation';
 
@@ -70,19 +70,16 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onOpenB
           <a
             href="#/"
             onClick={(e) => handleNavClick(e, 'home')}
-            className="flex items-center gap-3 group focus:outline-none shrink-0"
+            className="flex items-center group focus:outline-none shrink-0 py-0.5"
+            aria-label="Liberty Grand Marquee Home"
           >
-            <div className="logo-gold-enter w-10 h-10 rounded-full bg-gradient-to-tr from-[#C5A059] to-[#DFBA61] flex items-center justify-center shadow-lg shadow-[#C5A059]/20 group-hover:scale-105 transition-transform">
-              <Crown className="w-5 h-5 text-[#0B1B14]" />
-            </div>
-            <div className="flex flex-col">
-              <span className="font-serif-luxury text-xl sm:text-2xl font-bold tracking-wider text-white group-hover:text-[#E5C368] transition-colors whitespace-nowrap">
-                LIBERTY GRAND
-              </span>
-              <span className="text-[10px] tracking-[0.25em] text-[#C5A059] font-medium uppercase -mt-1">
-                Marquee Faisalabad
-              </span>
-            </div>
+            <img
+              src="/assets/liberty-logo-transparent.png"
+              alt="Liberty Grand Marquee"
+              className={`logo-gold-enter w-auto object-contain transition-all duration-500 group-hover:scale-105 ${
+                isScrolled ? 'h-10 sm:h-11' : 'h-12 sm:h-[54px]'
+              }`}
+            />
           </a>
 
           {/* Desktop Nav Links */}
@@ -153,10 +150,11 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onOpenB
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-40 lg:hidden bg-slate-950/80 backdrop-blur-md flex flex-col pt-20 px-6 pb-8 animate-fadeIn">
           <div className="flex justify-between items-center mb-6 pb-4 border-b border-[#C5A059]/20">
-            <div className="flex items-center gap-2">
-              <Crown className="w-5 h-5 text-[#C5A059]" />
-              <span className="font-serif-luxury text-lg text-white font-bold">LIBERTY GRAND</span>
-            </div>
+            <img
+              src="/assets/liberty-logo-transparent.png"
+              alt="Liberty Grand Marquee"
+              className="h-11 w-auto object-contain"
+            />
             <button
               onClick={() => setMobileMenuOpen(false)}
               className="p-2 text-slate-400 hover:text-white"

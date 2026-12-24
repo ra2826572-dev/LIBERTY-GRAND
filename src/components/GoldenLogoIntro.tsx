@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { Crown } from 'lucide-react';
 
 export const GoldenLogoIntro: React.FC = () => {
   const [phase, setPhase] = useState<'visible' | 'exiting' | 'done'>(() => {
@@ -38,26 +37,21 @@ export const GoldenLogoIntro: React.FC = () => {
       {/* Ambient Golden Glow */}
       <div className="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-[#C5A059]/15 blur-3xl pointer-events-none" />
 
-      {/* Emblem & Rotating Golden Ring */}
-      <div className="relative flex items-center justify-center mb-7">
-        <div className="intro-ring absolute w-28 h-28 sm:w-32 sm:h-32 rounded-full border-2 border-[#C5A059]/70 border-t-[#FFF4C4]" />
-        <div className="intro-ring absolute w-22 h-22 sm:w-26 sm:h-26 rounded-full border border-[#E5C368]/35" />
-        <div className="intro-emblem relative w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gold-gradient flex items-center justify-center shadow-[0_0_35px_rgba(229,195,104,0.45)]">
-          <Crown className="w-8 h-8 sm:w-10 sm:h-10 text-[#0B1B14]" />
-        </div>
+      {/* Liberty Grand Marquee Official Golden Logo */}
+      <div className="intro-emblem relative flex items-center justify-center px-6">
+        <img
+          src="/assets/liberty-logo-transparent.png"
+          alt="Liberty Grand Marquee"
+          className="logo-gold-enter w-64 sm:w-80 md:w-96 h-auto object-contain"
+        />
       </div>
 
-      {/* Shimmering Golden Brand Title */}
-      <h1 className="intro-title-shimmer font-serif-luxury text-4xl sm:text-6xl font-bold uppercase tracking-[0.16em] text-center px-4">
-        Liberty Grand
-      </h1>
-
       {/* Expanding Gold Divider Line */}
-      <div className="intro-divider w-40 sm:w-56 h-[1.5px] my-3 bg-gradient-to-r from-transparent via-[#E5C368] to-transparent" />
+      <div className="intro-divider w-44 sm:w-64 h-[1.5px] my-4 bg-gradient-to-r from-transparent via-[#E5C368] to-transparent" />
 
       {/* Subtitle */}
-      <p className="intro-subtitle text-[11px] sm:text-xs font-semibold uppercase tracking-[0.38em] text-[#E5C368]/90">
-        Marquee Faisalabad
+      <p className="intro-subtitle text-[11px] sm:text-xs font-semibold uppercase tracking-[0.38em] text-[#E5C368]/90 text-center px-4">
+        Faisalabad's Premier Wedding Venue
       </p>
     </div>
   );

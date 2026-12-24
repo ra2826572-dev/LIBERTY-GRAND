@@ -172,10 +172,10 @@ export const SERVICES_LIST: EventService[] = [
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: "gal-1",
-    title: "Liberty Grand Marquee Exterior Twilight View",
+    title: "Liberty Grand Marquee Exterior View",
     category: "exterior",
-    image: exteriorImg,
-    description: "Grand architectural facade glowing with gold lighting on Ghona Road, Millat Town."
+    image: "/assets/aistudio/image_df1156d6.png",
+    description: "Real architectural facade and spacious entrance courtyard on Ghona Road, Millat Town."
   },
   {
     id: "gal-2",
@@ -200,10 +200,10 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: "gal-5",
-    title: "Grand Entrance Walkway & Aisle",
+    title: "Liberty Grand Marquee Night View & Entrance",
     category: "exterior",
-    image: entranceImg,
-    description: "Red carpet entrance flanked by floral arches and crystal lanterns."
+    image: "/assets/aistudio/image_dc5462ae.png",
+    description: "Illuminated night entrance and grand courtyard glowing with warm architectural lighting."
   },
   {
     id: "gal-6",

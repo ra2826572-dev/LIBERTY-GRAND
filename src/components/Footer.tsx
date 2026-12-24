@@ -1,5 +1,5 @@
 import React from 'react';
-import { Crown, MapPin, Phone, Clock, Facebook, Instagram, MessageCircle } from 'lucide-react';
+import { MapPin, Phone, Clock, Facebook, Instagram, MessageCircle } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/venueData';
 import { NAV_PAGES, PageId } from '../navigation';
 
@@ -24,14 +24,18 @@ export const Footer: React.FC<FooterProps> = ({ currentPage, onNavigate }) => {
           
           {/* Brand Col */}
           <div className="lg:col-span-5 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-gold-gradient flex items-center justify-center text-[#0B1B14] shadow-lg shadow-[#C5A059]/20">
-                <Crown className="w-5 h-5" />
-              </div>
-              <span className="font-serif-luxury text-2xl font-bold tracking-wider text-white">
-                LIBERTY GRAND MARQUEE
-              </span>
-            </div>
+            <a
+              href="#/"
+              onClick={(e) => handleNavClick(e, 'home')}
+              className="inline-block focus:outline-none group"
+              aria-label="Liberty Grand Marquee Home"
+            >
+              <img
+                src="/assets/liberty-logo-transparent.png"
+                alt="Liberty Grand Marquee"
+                className="h-16 sm:h-20 w-auto object-contain drop-shadow-[0_2px_10px_rgba(197,160,89,0.25)] group-hover:scale-105 transition-transform duration-300"
+              />
+            </a>
 
             <p className="font-serif-luxury text-lg text-[#E5C368] italic">
               "Where Moments Turn Legendary"

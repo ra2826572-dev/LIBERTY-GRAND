@@ -127,23 +127,23 @@
 @keyframes logoGoldGlow {
   0% {
     opacity: 0;
-    transform: scale(0.82) rotate(-8deg);
-    box-shadow: 0 0 0 rgba(229, 195, 104, 0);
+    transform: scale(0.88);
+    filter: drop-shadow(0 0 0 rgba(229, 195, 104, 0));
   }
   65% {
     opacity: 1;
-    transform: scale(1.06) rotate(0deg);
-    box-shadow: 0 0 28px rgba(229, 195, 104, 0.55);
+    transform: scale(1.03);
+    filter: drop-shadow(0 0 16px rgba(229, 195, 104, 0.45));
   }
   100% {
     opacity: 1;
-    transform: scale(1) rotate(0deg);
-    box-shadow: 0 10px 25px -8px rgba(197, 160, 89, 0.35);
+    transform: scale(1);
+    filter: drop-shadow(0 2px 8px rgba(197, 160, 89, 0.22));
   }
 }
 
 .logo-gold-enter {
-  animation: logoGoldGlow 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: logoGoldGlow 1s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Golden Logo Intro Overlay */
