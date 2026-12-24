@@ -1,6 +1,7 @@
 import React from 'react';
 import { Sparkles, ArrowRight, Award, Users, MapPin, CheckCircle2 } from 'lucide-react';
 import { PageId } from '../navigation';
+import heroFacadeImg from '../assets/images/liberty_grand_hero_1798101833263.jpg';
 
 interface HeroProps {
   onNavigate?: (page: PageId, scrollTargetId?: string) => void;
@@ -23,9 +24,9 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
       {/* Panoramic Hero Visual Stage */}
       <div className="relative w-full h-[270px] sm:h-[460px] lg:h-[580px] xl:h-[640px] overflow-hidden">
         <img
-          src="/assets/aistudio/image_cb3f6380.png"
+          src={heroFacadeImg}
           alt="Liberty Grand Marquee Exterior Twilight View"
-          className="w-full h-full object-cover object-center hero-cinematic-zoom"
+          className="w-full h-full object-cover object-[center_28%] hero-cinematic-zoom"
         />
 
         {/* Whisper-light top scrim for smooth blend beneath navbar */}
