@@ -76,18 +76,18 @@
 
 @keyframes cinematicHeroZoom {
   0% {
-    transform: scale(1.16);
+    transform: scale(1);
   }
   50% {
-    transform: scale(1.04);
+    transform: scale(1.06);
   }
   100% {
-    transform: scale(1.16);
+    transform: scale(1);
   }
 }
 
 .hero-cinematic-zoom {
-  animation: cinematicHeroZoom 22s ease-in-out infinite;
+  animation: cinematicHeroZoom 24s ease-in-out infinite;
   will-change: transform;
 }
 
